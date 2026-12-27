@@ -37,7 +37,7 @@ const binOpts=sel=>opts({'':'Nessuno',...Object.fromEntries(S.binders.map(b=>[b.
 function viewCards(){
   if(F.bin!=='all'&&F.bin!==''&&!S.binders.some(b=>b.id===F.bin))F.bin='all';
   const real=F.bin!=='all'&&F.bin!=='',chip=(id,n)=>`<button class="chip" data-act="bin" data-id="${esc(id)}" aria-pressed="${F.bin===id}">${esc(n)}</button>`;
-  return `<div class="row head"><h1 class="grow">Collezione</h1><button class="btn" data-act="cardMenu">Opzioni</button></div>
+  return `<div class="row head"><h1 class="grow">Collezione</h1><button class="btn" data-act="scan" data-from="cards">Scansiona</button><button class="btn" data-act="cardMenu">Opzioni</button></div>
   <div class="chips" role="group" aria-label="Raccoglitori">${chip('all','Tutte')}${S.binders.map(b=>chip(b.id,b.name)).join('')}${S.binders.length?chip('','Senza raccoglitore'):''}<button class="chip new" data-act="newBin">+ Raccoglitore</button></div>
   <div class="stats" id="cstats"></div>${real?'<div class="row" style="margin-bottom:12px"><button class="btn" data-act="editBin">Modifica raccoglitore</button></div>':''}
   <input type="search" aria-label="Cerca nella collezione" placeholder="Cerca per nome, tipo o set" value="${esc(F.q)}" data-flt="q">
@@ -81,7 +81,7 @@ Object.assign(A,{
 /* ---------- Ricerca e aggiunta ---------- */
 let sTok=0,sT,found=[],total=0,prints=[],nextP=null,lastQ='';
 function viewSearch(){const d=S.decks.find(d=>d.id===S.addDeck);if(!d)S.addDeck=null;
-  return `<h1>Cerca carte</h1>${d?`<div id="deckbar"><span class="grow">Tocca una carta per aggiungerla a<b>${esc(d.name)}, ${sum(d.cards,c=>c.qty)} carte</b></span><button class="btn pri" data-act="deckDone">Fine</button></div>`:''}
+  return `<div class="row head"><h1 class="grow">Cerca carte</h1><button class="btn" data-act="scan">Scansiona</button></div>${d?`<div id="deckbar"><span class="grow">Tocca una carta per aggiungerla a<b>${esc(d.name)}, ${sum(d.cards,c=>c.qty)} carte</b></span><button class="btn pri" data-act="deckDone">Fine</button></div>`:''}
   <input type="search" id="sq" aria-label="Nome della carta" placeholder="Nome in italiano o inglese" autocomplete="off" value="${esc(lastQ)}">
   ${pipBar(SF,'S')}
   <div class="filters f2"><select aria-label="Tipo" data-sf="type">${opts({'':'Tutti i tipi',creature:'Creatura',instant:'Istantaneo',sorcery:'Stregoneria',artifact:'Artefatto',enchantment:'Incantesimo',planeswalker:'Planeswalker',land:'Terra',legendary:'Leggendaria'},SF.type)}</select>
