@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#16201d">
+<meta name="theme-color" content="#131417">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>Grimorio</title>
@@ -15,9 +15,11 @@
 <body>
 <main id="view"></main>
 <nav id="nav" aria-label="Sezioni">
-  <button data-act="tab" data-tab="game">Partita</button>
-  <button data-act="tab" data-tab="players">Giocatori</button>
-  <button data-act="tab" data-tab="cards">Collezione</button>
+  <button data-act="tab" data-tab="cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="11" height="15" rx="2"/><path d="M9 3h9a2 2 0 0 1 2 2v12"/></svg>Collezione</button>
+  <button data-act="tab" data-tab="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>Cerca</button>
+  <button data-act="tab" data-tab="decks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>Mazzi</button>
+  <button data-act="tab" data-tab="game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21S3 15 3 8.500A4.800 4.800 0 0 1 12 6a4.800 4.800 0 0 1 9 2.500C21 15 12 21 12 21z"/></svg>Partita</button>
+  <button data-act="tab" data-tab="players"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M18 15a7 7 0 0 1 4 6"/></svg>Giocatori</button>
 </nav>
 <div id="board" hidden></div>
 <dialog id="dlg"></dialog>
@@ -26,6 +28,7 @@
 <script src="core.js"></script>
 <script src="game.js"></script>
 <script src="collection.js"></script>
+<script src="decks.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

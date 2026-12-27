@@ -12,7 +12,7 @@ const opts=(o,sel)=>Object.entries(o).map(([k,v])=>`<option value="${esc(k)}"${k
 // Giocatori e partite stanno in localStorage, le carte in IndexedDB
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('mtg.'+k))??d}catch{return d}};
 const save=(k,v)=>{try{localStorage.setItem('mtg.'+k,JSON.stringify(v))}catch{toast('Memoria piena: dati non salvati')}};
-const S={tab:'game',players:load('players',[]),games:load('games',[]),game:load('game',null),setup:load('setup',null),cards:new Map()};
+const S={tab:load('tab','cards'),binders:load('binders',[]),decks:load('decks',[]),deck:null,addDeck:null,players:load('players',[]),games:load('games',[]),game:load('game',null),setup:load('setup',null),cards:new Map()};
 
 let dbp;
 const db=()=>dbp??=new Promise((ok,no)=>{const r=indexedDB.open('mtg-companion',1);
@@ -41,6 +41,7 @@ function ask(title,body,okLabel='Conferma',danger=false){return new Promise(res=
 })}
 const confirmBox=(t,msg,ok)=>ask(t,`<p>${esc(msg)}</p>`,ok,true);
 
-const A={close,tab(el){S.tab=el.dataset.tab;render();scrollTo(0,0)}};
+const go=t=>{S.tab=t;save('tab',t);render();scrollTo(0,0)};
+const A={close,tab(el){const t=el.dataset.tab;if(t==='search')S.addDeck=null;if(t==='decks'&&S.tab==='decks')S.deck=null;go(t)}};
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 function pickFile(accept){return new Promise(res=>{const f=$('#file');f.value='';f.accept=accept;f.onchange=()=>res(f.files[0]);f.click()})}
